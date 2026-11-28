@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicLens AI — Citizen Grievance Intelligence &amp; Resolution Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#overview" class="brand">
+        <img src="assets/logo.svg" alt="CivicLens AI Logo" />
+        <span>CIVICLENS AI</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#submit-grievance">AI Triage</a></li>
+        <li><a href="#dashboard">Authority Hub</a></li>
+        <li><a href="#tracker">Live Tracker</a></li>
+        <li><a href="#roadmap">Impact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="CivicLens_AI_Deck.html" class="btn btn-secondary btn-sm">Pitch Deck</a>
+        <a href="#submit-grievance" class="btn btn-primary btn-sm">Report Issue</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Overview -->
+    <section class="hero" id="overview">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-cyan">Problem Statement DG-01</span>
+          <h1>See the City Clearly. Resolve Faster.</h1>
+          <div class="hero-subtitle">AI-Assisted Citizen Grievance Intelligence &amp; Resolution Platform</div>
+          <p class="hero-desc">
+            Turning fragmented citizen complaints—damaged roads, overflowing garbage, drainage, streetlights, and water supply—into prioritized, duplicate-free, department-routed civic action in seconds.
+          </p>
+          <div class="hero-cta">
+            <a href="#submit-grievance" class="btn btn-primary">Try Live AI Triage</a>
+            <a href="#dashboard" class="btn btn-secondary">Open Authority Dashboard</a>
+          </div>
+          <div class="pill-grid">
+            <div class="feature-pill"><span class="dot" style="background: var(--cyan);"></span> Multimodal AI (Text + Photo)</div>
+            <div class="feature-pill"><span class="dot" style="background: var(--emerald);"></span> Geo-Duplicate Detection</div>
+            <div class="feature-pill"><span class="dot" style="background: var(--amber);"></span> Smart Dept Routing</div>
+            <div class="feature-pill"><span class="dot" style="background: var(--purple);"></span> Live Authority Dashboard</div>
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(34, 211, 238, 0.4);">
+          <div class="preview-k" style="color: var(--cyan-bright); margin-bottom: 14px;">LIVE AI TRIAGE PREVIEW</div>
+          <div class="preview-row">
+            <div class="preview-k">CITIZEN INPUT</div>
+            <div class="preview-v">Photo + GPS Pin + Short Description</div>
+          </div>
+          <div class="preview-row">
+            <div class="preview-k">AI CATEGORY</div>
+            <div class="preview-v" style="color: var(--cyan-bright);">Roads &amp; Drainage Hazard</div>
+          </div>
+          <div class="preview-row">
+            <div class="preview-k">PRIORITY SCORE</div>
+            <div class="preview-v" style="color: var(--amber);">HIGH (Near School Zone)</div>
+          </div>
+          <div class="preview-row">
+            <div class="preview-k">DUPLICATE CHECK</div>
+            <div class="preview-v" style="color: var(--purple);">Merged with 4 Nearby Reports</div>
+          </div>
+          <div class="preview-row">
+            <div class="preview-k">RECOMMENDED DEPT</div>
+            <div class="preview-v" style="color: var(--emerald);">Public Works &amp; Storm Water Dept</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem & 3-Step Workflow -->
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge badge-amber">The Problem &amp; Solution</span>
+          <h2 class="section-title">Why Civic Grievance Systems Break Down Today</h2>
+          <p class="section-sub">Cities receive thousands of complaints across scattered channels. CivicLens AI replaces manual sorting with automated multimodal intelligence.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 32px;">
+          <div class="card problem-card" style="border-left-color: var(--cyan);">
+            <div class="problem-num" style="color: var(--cyan);">01</div>
+            <h3>Fragmented &amp; Unstructured Inputs</h3>
+            <p>Complaints arrive via helplines, emails, and forms without standardized categories, clear photos, or accurate GPS coordinates.</p>
+          </div>
+          <div class="card problem-card" style="border-left-color: var(--amber);">
+            <div class="problem-num" style="color: var(--amber);">02</div>
+            <h3>Manual Triage Bottlenecks</h3>
+            <p>Municipal staff spend hours reading text and guessing which department owns an issue (Roads vs. Drainage vs. Water Supply).</p>
+          </div>
+          <div class="card problem-card" style="border-left-color: var(--red);">
+            <div class="problem-num" style="color: var(--red);">03</div>
+            <h3>Duplicate Complaint Floods</h3>
+            <p>A single broken streetlight or pothole triggers 50+ separate tickets, inflating backlogs and wasting field crew trips.</p>
+          </div>
+          <div class="card problem-card" style="border-left-color: var(--purple);">
+            <div class="problem-num" style="color: var(--purple);">04</div>
+            <h3>Zero Priority &amp; Visibility</h3>
+            <p>Critical safety hazards sit behind minor requests while citizens have no real-time status tracking from submission to fix.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="border-color: rgba(6, 182, 212, 0.45);">
+            <span class="badge badge-cyan">Step 1</span>
+            <h3 style="margin-top: 12px;">Snap, Describe &amp; Pin</h3>
+            <ul class="step-list">
+              <li>Citizen uploads photo of the civic issue</li>
+              <li>Adds short text or voice-to-text note</li>
+              <li>Auto-captures exact GPS coordinates</li>
+              <li>Takes under 30 seconds on web or mobile</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color: rgba(16, 185, 129, 0.45);">
+            <span class="badge badge-emerald">Step 2</span>
+            <h3 style="margin-top: 12px;">AI Triage &amp; Clustering</h3>
+            <ul class="step-list">
+              <li>Vision + NLP identifies exact category</li>
+              <li>Severity scorer assigns Priority level</li>
+              <li>Geo + semantic check merges duplicates</li>
+              <li>Recommends best-fit municipal dept</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color: rgba(245, 158, 11, 0.45);">
+            <span class="badge badge-amber">Step 3</span>
+            <h3 style="margin-top: 12px;">Track &amp; Resolve</h3>
+            <ul class="step-list">
+              <li>Authority dashboard shows prioritized queue</li>
+              <li>Filter by Pending, Active, or Resolved</li>
+              <li>Officers update status &amp; upload fix proof</li>
+              <li>Citizens track live status timeline</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Grievance Submission & AI Triage -->
+    <section id="submit-grievance">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge badge-emerald">Interactive Prototype</span>
+          <h2 class="section-title">Submit a Grievance &amp; Watch AI Triage in Real Time</h2>
+          <p class="section-sub">Load a sample citizen report or enter your own complaint to test CivicLens AI categorization, priority scoring, duplicate detection, and department routing.</p>
+        </div>
+
+        <div class="sample-tabs">
+          <button type="button" class="tab-btn active" data-sample="0">Sample 1: Flooded Pothole</button>
+          <button type="button" class="tab-btn" data-sample="1">Sample 2: Overflowing Garbage</button>
+          <button type="button" class="tab-btn" data-sample="2">Sample 3: Dark Streetlight</button>
+        </div>
+
+        <div class="grid-2">
+          <form class="card" id="grievanceForm">
+            <h3 style="margin-bottom: 16px;">Citizen Grievance Intake</h3>
+            <div class="form-group">
+              <label for="issueDesc">Description</label>
+              <textarea id="issueDesc" class="form-control" rows="3" placeholder="Describe the civic issue, safety hazards, or nearby landmarks..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="issuePhoto">Photo Evidence Label / Filename</label>
+              <input id="issuePhoto" type="text" class="form-control" placeholder="e.g., flooded_pothole_school_road.jpg" />
+            </div>
+            <div class="grid-2" style="gap: 12px;">
+              <div class="form-group">
+                <label for="issueLocation">GPS Coordinates / Ward</label>
+                <input id="issueLocation" type="text" class="form-control" placeholder="22.5726° N, 88.3639° E • Ward 14" required />
+              </div>
+              <div class="form-group">
+                <label for="issueZone">Zone Sensitivity</label>
+                <select id="issueZone" class="form-control">
+                  <option value="School / Hospital Zone">School / Hospital Zone</option>
+                  <option value="Main Transit Corridor">Main Transit Corridor</option>
+                  <option value="Market / Commercial Hub">Market / Commercial Hub</option>
+                  <option value="Residential Lane">Residential Lane</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px;">
+              <button type="submit" class="btn btn-primary">Run AI Triage &amp; Submit</button>
+              <button type="button" class="btn btn-secondary" id="gpsDetectBtn">Auto-Detect GPS</button>
+            </div>
+          </form>
+
+          <div class="card" style="border-color: rgba(34, 211, 238, 0.35);">
+            <h3 style="margin-bottom: 16px;">AI Intelligence Output</h3>
+            <div class="triage-stack">
+              <div class="triage-item" style="border-left: 4px solid var(--cyan);">
+                <div class="triage-head">
+                  <strong>1. Category Identification</strong>
+                  <span class="badge badge-cyan" id="outConfidence">96% CONFIDENCE</span>
+                </div>
+                <p id="outCategory">Primary: Damaged Road (Pothole) • Secondary: Drainage / Waterlogging</p>
+              </div>
+              <div class="triage-item" style="border-left: 4px solid var(--amber);">
+                <div class="triage-head">
+                  <strong>2. Priority Assessment</strong>
+                  <span class="badge badge-amber" id="outPriorityBadge">HIGH</span>
+                </div>
+                <p id="outPriorityReason">Safety hazard cues + image damage + School / Hospital Zone proximity</p>
+              </div>
+              <div class="triage-item" style="border-left: 4px solid var(--purple);">
+                <div class="triage-head">
+                  <strong>3. Geo-Semantic Duplicate Check</strong>
+                  <span class="badge badge-purple" id="outDupBadge">4 MATCHES MERGED</span>
+                </div>
+                <p id="outDupDetail">Found 4 similar reports within 120m radius → Linked to Master Ticket #CL-409</p>
+              </div>
+              <div class="triage-item" style="border-left: 4px solid var(--emerald);">
+                <div class="triage-head">
+                  <strong>4. Department Recommendation</strong>
+                  <span class="badge badge-emerald">AUTO-ROUTED</span>
+                </div>
+                <p id="outDepartment">Public Works Dept (Roads) + Storm Water Drainage</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authority Command Center Dashboard -->
+    <section id="dashboard">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge badge-purple">Authority Command Center</span>
+          <h2 class="section-title">Prioritized Grievance Queue &amp; SLA Monitoring</h2>
+          <p class="section-sub">Municipal officers can filter Pending, Active, and Resolved tickets, advance resolution stages, and inspect citizen timelines.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box" style="border-color: rgba(245, 158, 11, 0.5);">
+            <div class="kpi-val" id="kpiPending" style="color: var(--amber);">0</div>
+            <div class="kpi-lbl">PENDING</div>
+          </div>
+          <div class="kpi-box" style="border-color: rgba(6, 182, 212, 0.5);">
+            <div class="kpi-val" id="kpiActive" style="color: var(--cyan-bright);">0</div>
+            <div class="kpi-lbl">ACTIVE</div>
+          </div>
+          <div class="kpi-box" style="border-color: rgba(16, 185, 129, 0.5);">
+            <div class="kpi-val" id="kpiResolved" style="color: var(--emerald);">0</div>
+            <div class="kpi-lbl">RESOLVED</div>
+          </div>
+          <div class="kpi-box" style="border-color: rgba(139, 92, 246, 0.5);">
+            <div class="kpi-val" id="kpiDuplicates" style="color: var(--purple);">0</div>
+            <div class="kpi-lbl">DUPLICATES MERGED</div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="sample-tabs" style="margin-bottom: 0;" id="statusFilters">
+            <button type="button" class="tab-btn active" data-filter="All">All</button>
+            <button type="button" class="tab-btn" data-filter="Pending">Pending</button>
+            <button type="button" class="tab-btn" data-filter="Active">Active</button>
+            <button type="button" class="tab-btn" data-filter="Resolved">Resolved</button>
+          </div>
+          <input id="searchTickets" type="text" class="form-control" style="max-width: 280px;" placeholder="Search ID, category, or dept..." />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Department</th>
+                <th>Reports</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ticketTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citizen Live Tracker -->
+    <section id="tracker">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge badge-cyan">Transparency Loop</span>
+          <h2 class="section-title">Citizen Live Status Tracker</h2>
+          <p class="section-sub">Select any ticket from the Authority Dashboard or dropdown below to inspect its real-time progression from submission to resolution proof.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="form-group">
+              <label for="trackerSelect">Select Ticket to Track</label>
+              <select id="trackerSelect" class="form-control"></select>
+            </div>
+            <div class="preview-row">
+              <div class="preview-k">ISSUE SUMMARY</div>
+              <div class="preview-v" id="trackSummary"></div>
+            </div>
+            <div class="preview-row">
+              <div class="preview-k">LOCATION</div>
+              <div class="preview-v" id="trackLocation" style="color: var(--emerald);"></div>
+            </div>
+            <div class="preview-row">
+              <div class="preview-k">ASSIGNED DEPARTMENT</div>
+              <div class="preview-v" id="trackDept" style="color: var(--cyan-bright);"></div>
+            </div>
+          </div>
+
+          <div class="card" style="border-color: rgba(16, 185, 129, 0.45);">
+            <div class="preview-k" style="color: var(--emerald);">REAL-TIME RESOLUTION TIMELINE</div>
+            <div class="timeline" id="trackerTimeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact & Roadmap -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge badge-emerald">Impact &amp; Scalability</span>
+          <h2 class="section-title">Projected Efficiency Gains &amp; Deployment Roadmap</h2>
+          <p class="section-sub">Engineered for rapid hackathon demonstration and city-wide municipal rollout.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="preview-k" style="color: var(--cyan-bright); margin-bottom: 18px;">TARGET EFFICIENCY GAINS</div>
+            <div class="bar-row">
+              <div class="bar-top"><span>Triage &amp; Routing Speedup</span><span style="color: var(--cyan-bright);">90%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-top"><span>Duplicate Ticket Reduction</span><span style="color: var(--emerald);">75%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 75%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-top"><span>First-Hop Dept Accuracy</span><span style="color: var(--cyan-bright);">92%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-top"><span>Citizen Status Visibility</span><span style="color: var(--emerald);">100%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="card" style="padding: 18px; border-color: var(--cyan);">
+              <div class="preview-k" style="color: var(--cyan-bright);">PHASE 1 • HACKATHON MVP (NOW)</div>
+              <h3 style="margin: 4px 0;">Core AI Grievance Platform</h3>
+              <p style="font-size: 13.5px; color: var(--slate);">Multimodal submission, AI categorization, priority scoring, geo-duplicate clustering, and Pending/Active/Resolved dashboard.</p>
+            </div>
+            <div class="card" style="padding: 18px; border-color: var(--emerald);">
+              <div class="preview-k" style="color: var(--emerald);">PHASE 2 • MUNICIPAL PILOT (3–6 MO)</div>
+              <h3 style="margin: 4px 0;">Omnichannel &amp; Multilingual</h3>
+              <p style="font-size: 13.5px; color: var(--slate);">WhatsApp bot &amp; voice reporting in regional languages, automated SLA escalation, and SMS notifications.</p>
+            </div>
+            <div class="card" style="padding: 18px; border-color: var(--purple);">
+              <div class="preview-k" style="color: var(--purple);">PHASE 3 • SMART CITY SCALE (12 MO)</div>
+              <h3 style="margin: 4px 0;">Predictive Urban Maintenance</h3>
+              <p style="font-size: 13.5px; color: var(--slate);">Seasonal hotspot forecasting (monsoon drainage, road wear), IoT sensor integration, and open civic portal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>CivicLens AI</strong> • DG-01: AI-Assisted Citizen Grievance Intelligence &amp; Resolution Platform</div>
+      <div style="display: flex; gap: 18px;">
+        <a href="CivicLens_AI_Deck.html" style="color: var(--cyan-bright);">Interactive Pitch Deck</a>
+        <a href="https://github.com/roypratiharsampriti/c4s-Hakathon" target="_blank" rel="noopener noreferrer" style="color: var(--emerald);">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

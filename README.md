@@ -7,9 +7,9 @@
 
 ## Overview
 
-**CivicLens AI** is an end-to-end civic intelligence platform that turns fragmented citizen complaints—such as damaged roads, overflowing garbage, drainage issues, broken streetlights, and water supply leaks—into prioritized, duplicate-free, and department-routed work orders in seconds.
+**CivicLens AI** is an interactive web platform that turns fragmented citizen complaints—such as damaged roads, overflowing garbage, drainage issues, broken streetlights, and water supply leaks—into prioritized, duplicate-free, and department-routed civic action in seconds.
 
-By combining multimodal AI (photo + text + GPS) with geospatial clustering and a live authority command center, CivicLens AI eliminates manual triage bottlenecks and gives citizens transparent, real-time visibility from submission to resolution.
+By combining multimodal AI triage (photo + text + GPS) with geospatial duplicate clustering, an Authority Command Center, and a live Citizen Status Tracker, CivicLens AI eliminates manual sorting bottlenecks and brings end-to-end transparency to municipal grievance resolution.
 
 ---
 
@@ -26,12 +26,29 @@ Traditional 311 helplines and municipal grievance portals break down due to four
 
 ## Key Features
 
-- **Multimodal Intake (Text + Photo + GPS):** Citizens submit a photo, a short text or voice-to-text description, and an auto-captured GPS pin in under 30 seconds.
-- **AI Complaint Categorization:** Dual Vision + NLP analysis classifies complaints into civic categories with high confidence.
-- **Smart Priority Classification:** Dynamically scores urgency (`Critical`, `High`, `Medium`, `Low`) using hazard cues, visual damage severity, and proximity to sensitive zones (e.g., schools, transit corridors).
-- **Geo-Semantic Duplicate Detection:** Combines Haversine radius matching with text/image similarity to cluster repeat reports into a single master incident.
-- **Automated Department Routing:** Recommends and routes grievances to the right municipal authority (Public Works, Sanitation, Water Supply, Electrical, Storm Water Drainage).
-- **Authority Command Center & Live Citizen Tracker:** Municipal officers manage `Pending`, `Active`, and `Resolved` queues with SLA alerts and resolution proof uploads, while citizens track every step in real time.
+- **Interactive Grievance Intake & AI Triage (`#submit-grievance`):** Submit a custom report or load sample citizen complaints to test live AI categorization, confidence scoring, priority classification (`CRITICAL` / `HIGH` / `MEDIUM`), geo-semantic duplicate merging, and department routing.
+- **Authority Command Center (`#dashboard`):** Live KPI counters (`Pending`, `Active`, `Resolved`, `Duplicates Merged`), status filters, keyword search, and one-click workflow progression (`Pending` → `Active` → `Resolved`).
+- **Citizen Live Status Tracker (`#tracker`):** Real-time 5-stage resolution timeline from submission and AI verification to crew dispatch and resolution proof.
+- **Impact & Deployment Roadmap (`#roadmap`):** Visualized efficiency metrics and 3-phase municipal scaling plan.
+- **Interactive Pitch Deck (`CivicLens_AI_Deck.html`):** Full 10-slide hackathon presentation with keyboard navigation.
+
+---
+
+## Project Structure
+
+```text
+c4s-Hakathon/
+├── index.html               # Main CivicLens AI website & interactive prototype
+├── CivicLens_AI_Deck.html   # Interactive 10-slide hackathon pitch deck
+├── css/
+│   └── style.css            # Responsive dark-theme styling & layout
+├── js/
+│   └── app.js               # Interactive AI triage, dashboard & live tracker logic
+├── assets/
+│   └── logo.svg             # CivicLens AI vector brand mark
+├── .gitignore               # Excludes .env, OS files, editor configs, and logs
+└── README.md                # Project documentation
+```
 
 ---
 
@@ -39,17 +56,12 @@ Traditional 311 helplines and municipal grievance portals break down due to four
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Frontend** | React / Next.js, Tailwind CSS, Leaflet |
-| **Backend / API** | FastAPI / Node.js |
-| **AI & ML** | Multimodal Vision-Language Models, Sentence Embeddings |
-| **Database & Geo** | PostgreSQL + PostGIS |
-| **Pitch & Presentation** | Interactive HTML5/CSS/JS Deck (`CivicLens_AI_Deck.html`), PowerPoint (`CivicLens_AI_Hackathon_Presentation.pptx`) |
+| **Frontend Prototype** | HTML5, CSS3 (Custom Properties, Grid/Flexbox), Vanilla JavaScript (ES6+) |
+| **Target Production Stack** | React / Next.js + Tailwind CSS + Leaflet, FastAPI / Node.js, Multimodal Vision-Language Models + Sentence Embeddings, PostgreSQL + PostGIS |
 
 ---
 
 ## How to Run
-
-This repository currently includes the **CivicLens AI interactive pitch deck** and **hackathon presentation**:
 
 ### 1. Clone the Repository
 ```bash
@@ -57,12 +69,18 @@ git clone https://github.com/roypratiharsampriti/c4s-Hakathon.git
 cd c4s-Hakathon
 ```
 
-### 2. View the Interactive Pitch Deck
-Open `CivicLens_AI_Deck.html` directly in any modern web browser (Chrome, Edge, Firefox, Safari).
+### 2. Launch the Website
+Open `index.html` directly in any modern web browser (Chrome, Edge, Firefox, Safari), or serve the folder locally:
 
-- **Navigate slides:** `→` / `←` arrow keys, `Space`, or the on-screen **Prev / Next** buttons
-- **Fullscreen mode:** Press `F` or click **Fullscreen**
-- **Interactive AI Simulator (Slide 6):** Click the sample citizen reports (*Flooded Pothole*, *Overflowing Garbage*, *Dark Streetlight*) to preview live categorization, priority scoring, duplicate merging, and department routing
+```bash
+# Using Python
+python -m http.server 8080
 
-### 3. View the Presentation Deck
-Open `CivicLens_AI_Hackathon_Presentation.pptx` in Microsoft PowerPoint, LibreOffice Impress, or Google Slides.
+# Or using Node.js
+npx serve .
+```
+
+Then visit `http://localhost:8080` in your browser.
+
+### 3. View the Pitch Deck
+Open `CivicLens_AI_Deck.html` in your browser (or click **Pitch Deck** in the website navbar) and use `→` / `←` arrow keys or `F` for fullscreen.
