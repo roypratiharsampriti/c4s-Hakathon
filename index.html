@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CivicLens AI — Citizen Grievance Intelligence &amp; Resolution Platform</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -26,6 +27,7 @@
       </ul>
 
       <div class="nav-actions">
+        <span class="status-pill" id="apiStatusPill">Connecting...</span>
         <a href="CivicLens_AI_Deck.html" class="btn btn-secondary btn-sm">Pitch Deck</a>
         <a href="#submit-grievance" class="btn btn-primary btn-sm">Report Issue</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
@@ -38,21 +40,21 @@
     <section class="hero" id="overview">
       <div class="container hero-grid">
         <div>
-          <span class="badge badge-cyan">Problem Statement DG-01</span>
+          <span class="badge badge-cyan">Tech4Society 2026 • Problem Statement DG-01</span>
           <h1>See the City Clearly. Resolve Faster.</h1>
           <div class="hero-subtitle">AI-Assisted Citizen Grievance Intelligence &amp; Resolution Platform</div>
           <p class="hero-desc">
             Turning fragmented citizen complaints—damaged roads, overflowing garbage, drainage, streetlights, and water supply—into prioritized, duplicate-free, department-routed civic action in seconds.
           </p>
           <div class="hero-cta">
-            <a href="#submit-grievance" class="btn btn-primary">Try Live AI Triage</a>
+            <a href="#submit-grievance" class="btn btn-primary">Submit a Grievance</a>
             <a href="#dashboard" class="btn btn-secondary">Open Authority Dashboard</a>
           </div>
           <div class="pill-grid">
             <div class="feature-pill"><span class="dot" style="background: var(--cyan);"></span> Multimodal AI (Text + Photo)</div>
             <div class="feature-pill"><span class="dot" style="background: var(--emerald);"></span> Geo-Duplicate Detection</div>
             <div class="feature-pill"><span class="dot" style="background: var(--amber);"></span> Smart Dept Routing</div>
-            <div class="feature-pill"><span class="dot" style="background: var(--purple);"></span> Live Authority Dashboard</div>
+            <div class="feature-pill"><span class="dot" style="background: var(--purple);"></span> Live MySQL + Authority Hub</div>
           </div>
         </div>
 
@@ -64,7 +66,7 @@
           </div>
           <div class="preview-row">
             <div class="preview-k">AI CATEGORY</div>
-            <div class="preview-v" style="color: var(--cyan-bright);">Roads &amp; Drainage Hazard</div>
+            <div class="preview-v" style="color: var(--cyan-bright);">Road Pothole &amp; Drainage</div>
           </div>
           <div class="preview-row">
             <div class="preview-k">PRIORITY SCORE</div>
@@ -72,11 +74,11 @@
           </div>
           <div class="preview-row">
             <div class="preview-k">DUPLICATE CHECK</div>
-            <div class="preview-v" style="color: var(--purple);">Merged with 4 Nearby Reports</div>
+            <div class="preview-v" style="color: var(--purple);">Haversine 150m Geo-Clustering</div>
           </div>
           <div class="preview-row">
             <div class="preview-k">RECOMMENDED DEPT</div>
-            <div class="preview-v" style="color: var(--emerald);">Public Works &amp; Storm Water Dept</div>
+            <div class="preview-v" style="color: var(--emerald);">Public Works Department</div>
           </div>
         </div>
       </div>
@@ -120,8 +122,8 @@
             <h3 style="margin-top: 12px;">Snap, Describe &amp; Pin</h3>
             <ul class="step-list">
               <li>Citizen uploads photo of the civic issue</li>
-              <li>Adds short text or voice-to-text note</li>
-              <li>Auto-captures exact GPS coordinates</li>
+              <li>Adds short description &amp; zone context</li>
+              <li>Auto-captures or pins exact GPS coordinates</li>
               <li>Takes under 30 seconds on web or mobile</li>
             </ul>
           </div>
@@ -129,9 +131,9 @@
             <span class="badge badge-emerald">Step 2</span>
             <h3 style="margin-top: 12px;">AI Triage &amp; Clustering</h3>
             <ul class="step-list">
-              <li>Vision + NLP identifies exact category</li>
+              <li>Gemini AI identifies exact civic category</li>
               <li>Severity scorer assigns Priority level</li>
-              <li>Geo + semantic check merges duplicates</li>
+              <li>150m Haversine check merges duplicates</li>
               <li>Recommends best-fit municipal dept</li>
             </ul>
           </div>
@@ -140,9 +142,9 @@
             <h3 style="margin-top: 12px;">Track &amp; Resolve</h3>
             <ul class="step-list">
               <li>Authority dashboard shows prioritized queue</li>
-              <li>Filter by Pending, Active, or Resolved</li>
-              <li>Officers update status &amp; upload fix proof</li>
-              <li>Citizens track live status timeline</li>
+              <li>Interactive map highlights issue hotspots</li>
+              <li>Officers update status from Pending to Resolved</li>
+              <li>Citizens track live MySQL-backed timeline</li>
             </ul>
           </div>
         </div>
@@ -153,9 +155,9 @@
     <section id="submit-grievance">
       <div class="container">
         <div class="section-head">
-          <span class="badge badge-emerald">Interactive Prototype</span>
+          <span class="badge badge-emerald">Live Full-Stack Intake</span>
           <h2 class="section-title">Submit a Grievance &amp; Watch AI Triage in Real Time</h2>
-          <p class="section-sub">Load a sample citizen report or enter your own complaint to test CivicLens AI categorization, priority scoring, duplicate detection, and department routing.</p>
+          <p class="section-sub">Load a sample report or upload your own photo, click the map to drop a GPS pin, and submit to save directly to MySQL.</p>
         </div>
 
         <div class="sample-tabs">
@@ -171,14 +173,12 @@
               <label for="issueDesc">Description</label>
               <textarea id="issueDesc" class="form-control" rows="3" placeholder="Describe the civic issue, safety hazards, or nearby landmarks..." required></textarea>
             </div>
-            <div class="form-group">
-              <label for="issuePhoto">Photo Evidence Label / Filename</label>
-              <input id="issuePhoto" type="text" class="form-control" placeholder="e.g., flooded_pothole_school_road.jpg" />
-            </div>
+
             <div class="grid-2" style="gap: 12px;">
               <div class="form-group">
-                <label for="issueLocation">GPS Coordinates / Ward</label>
-                <input id="issueLocation" type="text" class="form-control" placeholder="22.5726° N, 88.3639° E • Ward 14" required />
+                <label for="issuePhotoFile">Upload Photo Evidence (Optional)</label>
+                <input id="issuePhotoFile" type="file" accept="image/*" class="form-control" />
+                <img id="photoPreview" class="photo-preview" alt="Uploaded preview" />
               </div>
               <div class="form-group">
                 <label for="issueZone">Zone Sensitivity</label>
@@ -190,8 +190,30 @@
                 </select>
               </div>
             </div>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px;">
-              <button type="submit" class="btn btn-primary">Run AI Triage &amp; Submit</button>
+
+            <div class="grid-2" style="gap: 12px;">
+              <div class="form-group">
+                <label for="issueLat">Latitude</label>
+                <input id="issueLat" type="number" step="any" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="issueLng">Longitude</label>
+                <input id="issueLng" type="number" step="any" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="issueWard">Ward / Landmark</label>
+              <input id="issueWard" type="text" class="form-control" placeholder="e.g., Ward 14, City High School Road" />
+            </div>
+
+            <div class="form-group">
+              <label>Click Map to Pin Exact Location</label>
+              <div id="intakeMap" class="map-box"></div>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Run AI Triage &amp; Submit</button>
               <button type="button" class="btn btn-secondary" id="gpsDetectBtn">Auto-Detect GPS</button>
             </div>
           </form>
@@ -204,28 +226,28 @@
                   <strong>1. Category Identification</strong>
                   <span class="badge badge-cyan" id="outConfidence">96% CONFIDENCE</span>
                 </div>
-                <p id="outCategory">Primary: Damaged Road (Pothole) • Secondary: Drainage / Waterlogging</p>
+                <p id="outCategory">Road Pothole &amp; Drainage</p>
               </div>
               <div class="triage-item" style="border-left: 4px solid var(--amber);">
                 <div class="triage-head">
                   <strong>2. Priority Assessment</strong>
                   <span class="badge badge-amber" id="outPriorityBadge">HIGH</span>
                 </div>
-                <p id="outPriorityReason">Safety hazard cues + image damage + School / Hospital Zone proximity</p>
+                <p id="outPriorityReason">Safety hazard cues + School / Hospital Zone proximity</p>
               </div>
               <div class="triage-item" style="border-left: 4px solid var(--purple);">
                 <div class="triage-head">
                   <strong>3. Geo-Semantic Duplicate Check</strong>
-                  <span class="badge badge-purple" id="outDupBadge">4 MATCHES MERGED</span>
+                  <span class="badge badge-purple" id="outDupBadge">READY</span>
                 </div>
-                <p id="outDupDetail">Found 4 similar reports within 120m radius → Linked to Master Ticket #CL-409</p>
+                <p id="outDupDetail">Checks active complaints within 150m radius using Haversine distance.</p>
               </div>
               <div class="triage-item" style="border-left: 4px solid var(--emerald);">
                 <div class="triage-head">
                   <strong>4. Department Recommendation</strong>
                   <span class="badge badge-emerald">AUTO-ROUTED</span>
                 </div>
-                <p id="outDepartment">Public Works Dept (Roads) + Storm Water Drainage</p>
+                <p id="outDepartment">Public Works Department</p>
               </div>
             </div>
           </div>
@@ -238,8 +260,8 @@
       <div class="container">
         <div class="section-head">
           <span class="badge badge-purple">Authority Command Center</span>
-          <h2 class="section-title">Prioritized Grievance Queue &amp; SLA Monitoring</h2>
-          <p class="section-sub">Municipal officers can filter Pending, Active, and Resolved tickets, advance resolution stages, and inspect citizen timelines.</p>
+          <h2 class="section-title">Prioritized Grievance Queue &amp; Live Issue Map</h2>
+          <p class="section-sub">Municipal officers can inspect live map pins, filter Pending, Active, and Resolved tickets, and update status directly in MySQL.</p>
         </div>
 
         <div class="kpi-grid">
@@ -260,6 +282,8 @@
             <div class="kpi-lbl">DUPLICATES MERGED</div>
           </div>
         </div>
+
+        <div id="dashboardMap" class="map-box dashboard-map"></div>
 
         <div class="filter-bar">
           <div class="sample-tabs" style="margin-bottom: 0;" id="statusFilters">
@@ -296,7 +320,7 @@
         <div class="section-head">
           <span class="badge badge-cyan">Transparency Loop</span>
           <h2 class="section-title">Citizen Live Status Tracker</h2>
-          <p class="section-sub">Select any ticket from the Authority Dashboard or dropdown below to inspect its real-time progression from submission to resolution proof.</p>
+          <p class="section-sub">Select any ticket to view its live MySQL-backed audit history from submission to resolution.</p>
         </div>
 
         <div class="grid-2">
@@ -361,7 +385,7 @@
             <div class="card" style="padding: 18px; border-color: var(--cyan);">
               <div class="preview-k" style="color: var(--cyan-bright);">PHASE 1 • HACKATHON MVP (NOW)</div>
               <h3 style="margin: 4px 0;">Core AI Grievance Platform</h3>
-              <p style="font-size: 13.5px; color: var(--slate);">Multimodal submission, AI categorization, priority scoring, geo-duplicate clustering, and Pending/Active/Resolved dashboard.</p>
+              <p style="font-size: 13.5px; color: var(--slate);">Multimodal submission, AI categorization, priority scoring, geo-duplicate clustering, and MySQL-backed dashboard.</p>
             </div>
             <div class="card" style="padding: 18px; border-color: var(--emerald);">
               <div class="preview-k" style="color: var(--emerald);">PHASE 2 • MUNICIPAL PILOT (3–6 MO)</div>
@@ -381,7 +405,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div><strong>CivicLens AI</strong> • DG-01: AI-Assisted Citizen Grievance Intelligence &amp; Resolution Platform</div>
+      <div><strong>CivicLens AI</strong> • Built by <strong>Team Quadra</strong> for Tech4Society 2026 (DG-01)</div>
       <div style="display: flex; gap: 18px;">
         <a href="CivicLens_AI_Deck.html" style="color: var(--cyan-bright);">Interactive Pitch Deck</a>
         <a href="https://github.com/roypratiharsampriti/c4s-Hakathon" target="_blank" rel="noopener noreferrer" style="color: var(--emerald);">GitHub Repository</a>
@@ -390,6 +414,7 @@
   </footer>
 
   <div class="toast" id="toast"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

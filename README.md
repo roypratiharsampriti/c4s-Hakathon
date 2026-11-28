@@ -1,15 +1,15 @@
 # CivicLens AI
 
 **AI-Assisted Citizen Grievance Intelligence & Resolution Platform**  
-*Hackathon Track: Problem Statement DG-01*
+*Tech4Society 2026 • Problem Statement DG-01 • Team Quadra*
 
 ---
 
 ## Overview
 
-**CivicLens AI** is an interactive web platform that turns fragmented citizen complaints—such as damaged roads, overflowing garbage, drainage issues, broken streetlights, and water supply leaks—into prioritized, duplicate-free, and department-routed civic action in seconds.
+**CivicLens AI** is a full-stack civic intelligence platform that turns fragmented citizen complaints—such as damaged roads, overflowing garbage, drainage issues, broken streetlights, and water supply leaks—into prioritized, duplicate-free, and department-routed civic action in seconds.
 
-By combining multimodal AI triage (photo + text + GPS) with geospatial duplicate clustering, an Authority Command Center, and a live Citizen Status Tracker, CivicLens AI eliminates manual sorting bottlenecks and brings end-to-end transparency to municipal grievance resolution.
+By combining multimodal AI triage (photo + text + GPS) with Haversine geo-duplicate clustering, a live MySQL-backed Authority Command Center, and a Citizen Status Tracker, CivicLens AI eliminates manual sorting bottlenecks and brings end-to-end transparency to municipal grievance resolution.
 
 ---
 
@@ -26,11 +26,11 @@ Traditional 311 helplines and municipal grievance portals break down due to four
 
 ## Key Features
 
-- **Interactive Grievance Intake & AI Triage (`#submit-grievance`):** Submit a custom report or load sample citizen complaints to test live AI categorization, confidence scoring, priority classification (`CRITICAL` / `HIGH` / `MEDIUM`), geo-semantic duplicate merging, and department routing.
-- **Authority Command Center (`#dashboard`):** Live KPI counters (`Pending`, `Active`, `Resolved`, `Duplicates Merged`), status filters, keyword search, and one-click workflow progression (`Pending` → `Active` → `Resolved`).
-- **Citizen Live Status Tracker (`#tracker`):** Real-time 5-stage resolution timeline from submission and AI verification to crew dispatch and resolution proof.
-- **Impact & Deployment Roadmap (`#roadmap`):** Visualized efficiency metrics and 3-phase municipal scaling plan.
-- **Interactive Pitch Deck (`CivicLens_AI_Deck.html`):** Full 10-slide hackathon presentation with keyboard navigation.
+- **Citizen Grievance Intake & AI Triage (`#submit-grievance`):** Upload photo evidence, drop an interactive map pin (or auto-detect GPS), and run multimodal Gemini AI triage for category, confidence, priority (`CRITICAL` / `HIGH` / `MEDIUM`), and department routing.
+- **Geo-Semantic Duplicate Detection:** Haversine distance matching (150m radius) automatically merges nearby repeat reports into a master ticket and increments `report_count`.
+- **Authority Command Center (`#dashboard`):** Live KPI counters (`Pending`, `Active`, `Resolved`, `Duplicates Merged`), interactive Leaflet.js issue map, status filters, keyword search, and one-click workflow updates persisted to MySQL.
+- **Citizen Live Status Tracker (`#tracker`):** Real-time audit timeline backed by `status_history` in MySQL.
+- **Interactive Pitch Deck (`CivicLens_AI_Deck.html`):** Full 10-slide hackathon presentation.
 
 ---
 
@@ -38,15 +38,22 @@ Traditional 311 helplines and municipal grievance portals break down due to four
 
 ```text
 c4s-Hakathon/
-├── index.html               # Main CivicLens AI website & interactive prototype
+├── index.html               # Main CivicLens AI web application
 ├── CivicLens_AI_Deck.html   # Interactive 10-slide hackathon pitch deck
 ├── css/
-│   └── style.css            # Responsive dark-theme styling & layout
+│   └── style.css            # Responsive dark-theme styling & map/UI layout
 ├── js/
-│   └── app.js               # Interactive AI triage, dashboard & live tracker logic
+│   └── app.js               # Interactive Leaflet maps, photo upload & API client
 ├── assets/
 │   └── logo.svg             # CivicLens AI vector brand mark
-├── .gitignore               # Excludes .env, OS files, editor configs, and logs
+├── backend/
+│   ├── server.js            # Express REST API & static file server
+│   ├── db.js                # MySQL connection pool & initial demo seeding
+│   ├── aiTriage.js          # Gemini multimodal AI triage + rule-based fallback
+│   ├── dedup.js             # Haversine 150m geo-duplicate detection
+│   ├── package.json         # Backend dependencies
+│   └── uploads/             # Stored citizen photo uploads (gitignored)
+├── .gitignore               # Excludes .env, node_modules, uploads & OS files
 └── README.md                # Project documentation
 ```
 
@@ -56,8 +63,10 @@ c4s-Hakathon/
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Frontend Prototype** | HTML5, CSS3 (Custom Properties, Grid/Flexbox), Vanilla JavaScript (ES6+) |
-| **Target Production Stack** | React / Next.js + Tailwind CSS + Leaflet, FastAPI / Node.js, Multimodal Vision-Language Models + Sentence Embeddings, PostgreSQL + PostGIS |
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript (ES6+), Leaflet.js (OpenStreetMap) |
+| **Backend** | Node.js, Express.js, Multer (file uploads), CORS, dotenv |
+| **AI & Deduplication** | Google Gemini API (`@google/genai` / `gemini-2.5-flash`) + Haversine Geo-Clustering |
+| **Database** | MySQL (`complaints`, `complaint_reports`, `status_history`) |
 
 ---
 
@@ -69,18 +78,24 @@ git clone https://github.com/roypratiharsampriti/c4s-Hakathon.git
 cd c4s-Hakathon
 ```
 
-### 2. Launch the Website
-Open `index.html` directly in any modern web browser (Chrome, Edge, Firefox, Safari), or serve the folder locally:
+### 2. Set Up MySQL Database
+Create the `civiclens_ai` database and its 3 tables (`complaints`, `complaint_reports`, `status_history`) in MySQL.
 
-```bash
-# Using Python
-python -m http.server 8080
-
-# Or using Node.js
-npx serve .
+### 3. Configure `.env`
+Create a `.env` file in the project root:
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=civiclens_ai
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Then visit `http://localhost:8080` in your browser.
-
-### 3. View the Pitch Deck
-Open `CivicLens_AI_Deck.html` in your browser (or click **Pitch Deck** in the website navbar) and use `→` / `←` arrow keys or `F` for fullscreen.
+### 4. Install Backend Dependencies & Start the Server
+```bash
+cd backend
+npm install
+npm start
+```
+Then open **http://localhost:8000** in your browser.

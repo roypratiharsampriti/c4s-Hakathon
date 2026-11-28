@@ -3,6 +3,10 @@
 .env.*
 !.env.example
 
+# Uploaded complaint photos
+backend/uploads/*
+!backend/uploads/.gitkeep
+
 # OS generated files
 .DS_Store
 .DS_Store?
@@ -27,6 +31,7 @@ tmp/
 
 # Dependencies & build outputs
 node_modules/
+backend/node_modules/
 dist/
 build/
 __pycache__/

@@ -649,6 +649,50 @@ footer {
   transform: translateY(0);
 }
 
+/* Interactive Map & Photo Preview */
+.map-box {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg-elevated);
+  z-index: 1;
+}
+
+.dashboard-map {
+  height: 300px;
+  margin-bottom: 22px;
+}
+
+.photo-preview {
+  margin-top: 8px;
+  max-height: 140px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  display: none;
+}
+
+.photo-preview.visible {
+  display: block;
+}
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--slate);
+}
+
+.status-pill.online {
+  border-color: rgba(16, 185, 129, 0.5);
+  color: var(--emerald);
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .grid-2,
